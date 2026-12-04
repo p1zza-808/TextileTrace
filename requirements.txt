@@ -6,6 +6,6 @@ scikit-image
 openpyxl
 customtkinter
 tkinterdnd2
-rembg
-onnxruntime
+rembg; sys_platform != "darwin" or platform_machine != "x86_64"
+onnxruntime; sys_platform != "darwin" or platform_machine != "x86_64"
 pyinstaller
