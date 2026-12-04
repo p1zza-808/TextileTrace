@@ -13,6 +13,15 @@ except Exception:
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, "textile_color_extract.py")
+ICON_ICO = os.path.join(HERE, "assets", "icon.ico")
+ICON_PNG = os.path.join(HERE, "assets", "icon.png")
+
+if sys.platform == "win32":
+    try:
+        import ctypes
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("TextileTrace.ColorFill")
+    except Exception:
+        pass
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp")
 IMG_TYPES = [("图片", "*.png *.jpg *.jpeg *.bmp *.tif *.tiff *.webp"), ("所有文件", "*.*")]
 
@@ -96,6 +105,7 @@ class App(Base):
     def __init__(self):
         super().__init__()
         self.title("织迹 TextileTrace · 服饰色彩自动填表")
+        self.after(300, self.set_icon)
         self.geometry("1180x760")
         self.minsize(1000, 640)
         self.configure(fg_color=BG)
@@ -112,6 +122,16 @@ class App(Base):
             if p and os.path.exists(p):
                 self.set_target(p)
                 break
+
+    def set_icon(self):
+        try:
+            if sys.platform == "win32" and os.path.exists(ICON_ICO):
+                self.iconbitmap(ICON_ICO)
+            elif os.path.exists(ICON_PNG):
+                self._icon_img = tk.PhotoImage(file=ICON_PNG)
+                self.iconphoto(True, self._icon_img)
+        except tk.TclError:
+            pass
 
     # ---------------- 左侧 ----------------
     def _build_side(self):

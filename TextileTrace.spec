@@ -2,7 +2,7 @@
 import sys
 from PyInstaller.utils.hooks import collect_all
 
-datas = [("服饰色彩自动填表.pyw", ".")]
+datas = [("服饰色彩自动填表.pyw", "."), ("assets", "assets")]
 binaries = []
 hiddenimports = ["textile_color_extract"]
 for pkg in ("customtkinter", "tkinterdnd2", "skimage", "sklearn", "rembg", "onnxruntime", "pymatting"):
@@ -30,6 +30,7 @@ exe = EXE(
     exclude_binaries=True,
     name="服饰色彩自动填表",
     console=False,
+    icon="assets/icon.ico",
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="服饰色彩自动填表")
 
@@ -37,6 +38,7 @@ if sys.platform == "darwin":
     app = BUNDLE(
         coll,
         name="服饰色彩自动填表.app",
+        icon="assets/icon.icns",
         bundle_identifier="com.textiletrace.colorfill",
         info_plist={"NSHighResolutionCapable": True},
     )
