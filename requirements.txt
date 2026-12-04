@@ -1,0 +1,11 @@
+opencv-python
+numpy
+pillow
+scikit-learn
+scikit-image
+openpyxl
+customtkinter
+tkinterdnd2
+rembg
+onnxruntime
+pyinstaller

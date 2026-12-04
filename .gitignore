@@ -1,0 +1,11 @@
+.venv/
+.venv-mac/
+build/
+dist/
+__pycache__/
+*.log
+输出/
+*.xlsx
+北服民族服饰博物馆/
+__MACOSX/
+.DS_Store
